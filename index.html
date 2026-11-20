@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gartenbau – Schritt für Schritt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24473a;--paper:#f5f0e2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;position:relative;overflow-x:hidden;background:#4d8a3b url(grassB.jpg);background-size:380px 380px;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 110px,rgba(0,20,0,.06) 110px 220px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,30,0,.38))}
+#path{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.stn{opacity:0;transform:translateY(-46px) scale(1.35);transform-box:fill-box;transform-origin:center;
+  transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.stn.in{opacity:1;transform:none}
+#path.inst .stn{transition:none}
+.hero{position:relative;z-index:2;min-height:clamp(520px,92svh,900px);display:grid;place-items:center;text-align:center;padding:0 24px 120px}
+.hero small{display:block;font:500 13px/1 Inter;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
+.hero h1{margin:0;font:600 clamp(44px,9vw,112px)/.95 Fraunces,serif;letter-spacing:-.02em;text-shadow:0 4px 34px rgba(0,40,0,.55)}
+.hero p{margin:22px auto 0;max-width:30ch;font-size:clamp(16px,2.2vw,20px);line-height:1.45;opacity:.92;text-shadow:0 2px 14px rgba(0,40,0,.5)}
+.st{position:relative;z-index:2;display:flex;align-items:center;min-height:clamp(420px,80vh,700px);padding:40px 6vw}
+.st.left{justify-content:flex-start}.st.right{justify-content:flex-end}
+.plan{appearance:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;position:relative;
+  width:min(440px,100%);padding:16px 16px 18px;border-radius:3px;--r:-1.2deg;
+  background:linear-gradient(rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,var(--paper);
+  box-shadow:0 18px 40px rgba(0,25,0,.4),0 2px 4px rgba(0,0,0,.2);
+  opacity:0;transform:rotate(var(--r)) translateY(46px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.st.right .plan{--r:1.1deg}
+.plan.in{opacity:1;transform:rotate(var(--r))}
+.plan.in:hover,.plan.in:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 26px 50px rgba(0,25,0,.5);outline:none}
+.plan:focus-visible{outline:3px solid #ffe08a}
+.tape{position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(255,236,170,.75);transform:rotate(-2deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sh{display:flex;justify-content:space-between;font:600 11px/1 Inter;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.plan svg{display:block;width:100%;height:auto;overflow:visible}
+.sk{display:block;position:relative}
+.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:2px;pointer-events:none;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .35s,clip-path .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+@media(hover:hover){.plan.in:hover .pv,.plan.in:focus-visible .pv{opacity:1;clip-path:inset(0)}}
+.cap{display:block;margin-top:6px}
+.cap strong{display:block;font:700 30px/1.05 Caveat,cursive}
+.cap span{display:block;font-size:14px;line-height:1.4;opacity:.8;margin-top:4px}
+.go{display:inline-block;margin-top:12px;font:700 20px/1 Caveat,cursive;color:#fff;background:var(--ink);padding:6px 12px 7px;border-radius:99px;transition:transform .3s}
+.plan:hover .go{transform:translateX(-4px) scale(1.06)}
+.d{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.d.t{stroke-width:.9;opacity:.6}
+.d.w{stroke:#2f7396}.d.g{stroke:#3f7d32}
+.in .d{animation:draw 1.5s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tx{font:700 15px Caveat,cursive;fill:var(--ink);opacity:0;transition:opacity .6s 1.4s}
+.in .tx{opacity:.85}
+.fur{fill:none;stroke:#8a5a34;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rake{opacity:0}
+.in .fur{animation:fur 6.5s linear infinite 1.4s}
+.in .rake{animation:rk 6.5s linear infinite 1.4s}
+@keyframes fur{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes rk{0%{transform:translateX(0);opacity:1}55%{transform:translateX(280px);opacity:1}70%{transform:translateX(280px);opacity:0}100%{transform:translateX(280px);opacity:0}}
+.rip{transform-box:fill-box;transform-origin:center;animation:rip 3.4s ease-out infinite;opacity:0}
+@keyframes rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+.wv{animation:wv 4s ease-in-out infinite alternate}
+@keyframes wv{to{transform:translateX(8px)}}
+.end{position:relative;z-index:2;min-height:clamp(520px,92vh,820px);display:grid;place-items:center;padding:60px 20px 120px}
+.ring{width:var(--rs,340px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:30px;
+  background:radial-gradient(circle,rgba(20,60,20,.35),rgba(20,60,20,0) 72%)}
+.ring h2{margin:0 0 16px;font:600 clamp(26px,5vw,38px)/1.05 Fraunces,serif;text-shadow:0 2px 16px rgba(0,40,0,.5)}
+.pill{display:inline-block;font:600 15px Inter;color:var(--ink);background:var(--paper);padding:12px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(0,30,0,.35)}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:94vh;overflow:visible;color:#fff}
+dialog::backdrop{background:rgba(8,28,12,.82);backdrop-filter:blur(4px)}
+dialog figure{margin:0}
+dialog img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 4px 0;font-size:14px}
+dialog figcaption b{font:700 26px/1 Caveat,cursive}
+dialog figcaption span{opacity:.7;align-self:flex-end}
+.x{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font:500 24px/1 Inter;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+@media(max-width:700px){
+  .ring{--rs:250px;padding:20px}
+  .st{min-height:0;padding:44px 4vw}
+  .plan{width:70%;padding:12px 12px 14px}
+  .cap strong{font-size:25px}.cap span{font-size:13px}
+  .x{top:-18px;right:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stn,.plan{transition:none}
+  .d{stroke-dashoffset:0;animation:none!important}.tx{opacity:.85;transition:none}
+  .fur{animation:none!important;stroke-dashoffset:0}.rake{animation:none!important;opacity:1;transform:translateX(280px)}
+  .rip,.wv{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+<radialGradient id="sg0" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e4dfd0"/><stop offset="1" stop-color="#a7a190"/></radialGradient>
+<radialGradient id="sg1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6d2c8"/><stop offset="1" stop-color="#8f8d84"/></radialGradient>
+<radialGradient id="sg2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8dcc3"/><stop offset="1" stop-color="#b2a283"/></radialGradient>
+</defs></svg>
+<svg id="path" aria-hidden="true"></svg>
+
+<header class="hero"><div>
+  <small>Garten- &amp; Landschaftsbau</small>
+  <h1>Schritt für<br>Schritt zum<br>Garten.</h1>
+  <p>Wir legen den Weg. Scrollen Sie mit.</p>
+</div></header>
+<main id="stations"></main>
+<section class="end" id="end"><div class="ring" id="ring"><h2>Lust auf<br>Ihren Garten?</h2><div><span class="pill">Kontakt aufnehmen</span></div></div></section>
+
+<dialog id="lb"><button class="x" aria-label="Schließen">×</button>
+<figure><img alt=""><figcaption><b></b><span>Beispielbild · Foto: Pexels</span></figcaption></figure></dialog>
+
+<script>
+(function(){
+const INK='#24473a';
+/* ---------- Skizzen-Helfer ---------- */
+const P=(d,c='',dl)=>`<path class="d ${c}" d="${d}"${dl!=null?` style="--dl:${dl}s"`:''}/>`;
+function scallop(cx,cy,r,n){let d='';const ch=2*r*Math.sin(Math.PI/n),rr=ch*.62;
+  for(let i=0;i<=n;i++){const a=2*Math.PI*i/n,x=(cx+r*Math.cos(a)).toFixed(1),y=(cy+r*Math.sin(a)).toFixed(1);d+=i?`A${rr.toFixed(1)} ${rr.toFixed(1)} 0 0 1 ${x} ${y}`:`M${x} ${y}`}return d}
+const tree=(x,y,r,dl)=>P(scallop(x,y,r,9),'g',dl)+P(`M${x-2} ${y}h4M${x} ${y-2}v4`,'g t',dl);
+function hatch(id,shape,x,y,w,h,gap,dl,c='t'){let l='';for(let k=-h;k<w;k+=gap)l+=`M${x+k} ${y+h}L${x+k+h} ${y}`;
+  return `<clipPath id="${id}"><path d="${shape}"/></clipPath><g clip-path="url(#${id})">${P(l,c,dl)}</g>`}
+const dim=(x1,x2,y,t,dl)=>P(`M${x1} ${y}H${x2}M${x1} ${y-5}v10M${x2} ${y-5}v10`,'t',dl)+`<text class="tx" x="${(x1+x2)/2}" y="${y+16}" text-anchor="middle">${t}</text>`;
+const north=(x,y)=>P(`M${x} ${y+16}L${x} ${y-14}M${x-5} ${y-6}L${x} ${y-14}L${x+5} ${y-6}`,'',1.6)+`<circle class="d t" cx="${x}" cy="${y}" r="19" pathLength="1"/><text class="tx" x="${x}" y="${y+32}" text-anchor="middle">N</text>`;
+const scale=t=>`<text class="tx" x="392" y="292" text-anchor="end">${t}</text>`;
+
+const SK={
+beete(){const bed='M70 120C70 95 120 85 200 90C280 95 335 100 332 140C330 190 320 225 250 232C170 238 75 232 72 190Z';
+  let f='',r='';const ys=[108,128,148,168,188,208];
+  ys.forEach(y=>{f+=`<path class="fur" pathLength="1" d="M60 ${y}H340"/>`;r+=`<path d="M0 ${y}h-14" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`});
+  const plants=[[96,80],[140,72],[188,70],[236,74],[284,80]].map(([x,y],i)=>P(`M${x-7} ${y}a7 7 0 1 0 14 0a7 7 0 1 0-14 0M${x} ${y-10}v-0M${x-10} ${y}h-4M${x+10} ${y}h4M${x} ${y+10}v4`,'g',2.2+i*.15)).join('');
+  return `<g filter="url(#wob)">${P(bed,'',0)}${P('M76 124C78 100 122 92 200 96C272 100 324 104 324 140','t',.4)}
+  <clipPath id="cb"><path d="${bed}"/></clipPath><g clip-path="url(#cb)">${f}</g>
+  ${plants}${dim(70,332,258,'4,20 m',2.6)}
+  <g class="rake"><g transform="translate(60 0)"><path d="M0 100V218" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>${r}<path d="M0 158L52 60" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M48 68l8-4 4 8" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></g></g>
+  ${north(362,40)}</g>${scale('M 1:50')}<text class="tx" x="70" y="40">Beet · Mulch · Stauden</text>`},
+teich(){const b='M120 150C110 100 170 70 230 85C290 95 330 130 310 175C290 220 220 235 165 222C125 212 125 190 120 150Z';
+  const st=[...Array(16)].map((_,i)=>{const a=i/16*6.283;return `<circle class="d" cx="${(216+112*Math.cos(a)+(Math.sin(a*2)*6)).toFixed(0)}" cy="${(156+75*Math.sin(a)).toFixed(0)}" r="${5+(i%3)}" pathLength="1" style="--dl:${1+i*.05}s"/>`}).join('');
+  return `<g filter="url(#wob)">${P(b,'w',0)}${P('M136 150C128 112 176 90 228 100C280 108 306 136 292 170C278 206 222 218 172 208C142 200 142 178 136 150Z','w t',.5)}
+  ${[...Array(5)].map((_,i)=>P(`M${96+i*7} ${210-i*3}Q${92+i*7} ${170-i*3} ${100+i*7} ${150-i*5}`,'g',1.8+i*.1)+`<ellipse class="d g" cx="${100+i*7}" cy="${146-i*5}" rx="2.5" ry="6" pathLength="1" style="--dl:${2+i*.1}s"/>`).join('')}
+  ${P('M190 140a14 14 0 1 0 6 3l-8-5','g',2)}${P('M250 170a11 11 0 1 0 5 2l-7-4','g',2.2)}${P('M215 190a9 9 0 1 0 4 2l-6-3','g',2.4)}
+  <g stroke="#2f7396" fill="none" stroke-width="1.2"><ellipse class="rip" cx="230" cy="135" rx="26" ry="16" style="animation-delay:.2s"/><ellipse class="rip" cx="230" cy="135" rx="26" ry="16" style="animation-delay:1.9s"/></g>
+  ${st}${tree(352,222,22,2.2)}${tree(60,60,17,2.4)}${dim(120,310,262,'3,8 m',2.6)}${north(360,50)}</g>${scale('M 1:50')}<text class="tx" x="150" y="60">Teich · Bachlauf</text>`},
+pool(){const ter='M60 70H340V240H60Z';
+  const w=[0,1,2].map(i=>`<path class="wv" d="M${140} ${128+i*22}q10-7 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#2f7396" stroke-width="1.4" opacity=".75"/>`).join('');
+  return `<g filter="url(#wob)">${P(ter,'',0)}${P('M118 98H292A10 10 0 0 1 302 108V190A10 10 0 0 1 292 200H118A10 10 0 0 1 108 190V108A10 10 0 0 1 118 98Z','w',.4)}${P('M126 106H284A8 8 0 0 1 292 114V184A8 8 0 0 1 284 192H126A8 8 0 0 1 118 184V114A8 8 0 0 1 126 106Z','w t',.7)}
+  ${P('M126 192v-14h14v14M140 192v-14h14v14','w t',1.4)}${w}
+  ${hatch('hp','M60 70H108V240H60Z',60,70,48,170,9,1.2)}${hatch('hq','M302 70H340V240H302Z',302,70,38,170,9,1.2)}
+  ${P('M120 214h46v14h-46ZM180 214h46v14h-46Z','',1.8)}${tree(322,92,16,2.2)}${tree(322,222,16,2.3)}${tree(82,222,16,2.4)}
+  ${dim(108,302,262,'8,0 m',2.6)}${north(364,40)}</g>${scale('M 1:50')}<text class="tx" x="70" y="52">Pool · Terrasse</text>`},
+pflege(){const lawn='M60 80H340V230H60Z';let s='';for(let x=80;x<340;x+=22)s+=`M${x} 86V224`;
+  let hedge='M60 76';for(let x=60;x<340;x+=14)hedge+=`a7 7 0 0 1 14 0`;
+  return `<g filter="url(#wob)">${P(lawn,'',0)}${P(hedge,'g',.5)}${P(s,'g t',.9)}
+  ${P('M84 212H316V190H84V168H316V146H84V124H316V102H98','',1.6)}${P('M92 98l8 4-8 4','',3)}
+  ${tree(318,206,20,2.2)}${tree(70,200,13,2.4)}${P('M196 128a14 12 0 1 0 28 0a14 12 0 1 0-28 0','g',2.3)}
+  ${dim(60,340,262,'18,0 m',2.6)}${north(364,40)}</g>${scale('M 1:100')}<text class="tx" x="70" y="52">Rasen · Hecke · Pflege</text>`}};
+
+const ST=[
+ {k:'beete',side:'left',n:'01',t:'Beete anlegen',d:'Planen, Boden vorbereiten, bepflanzen – und jedes Jahr gepflegt.',img:'img/beete.jpg'},
+ {k:'teich',side:'right',n:'02',t:'Teich & Wasser',d:'Teiche, Bachläufe und Wasserspiele, die zum Garten passen.',img:'img/teich.jpg'},
+ {k:'pool',side:'left',n:'03',t:'Pool & Terrasse',d:'Vom Becken bis zum Sitzplatz – sauber geplant, sauber gebaut.',img:'img/pool.jpg'},
+ {k:'pflege',side:'right',n:'04',t:'Pflege & Rasen',d:'Rasen, Hecken und Bäume – damit alles bleibt, wie es sein soll.',img:'img/pflege.jpg'}];
+const root=document.getElementById('stations');
+root.innerHTML=ST.map(s=>`<section class="st ${s.side}" id="${s.k}"><button class="plan" data-k="${s.k}" aria-label="${s.t} – Beispielfoto ansehen"><span class="tape"></span><span class="sh"><b>Blatt ${s.n}</b><i>${s.k}</i></span><span class="sk"><svg viewBox="0 0 400 300" role="img" aria-label="Skizze ${s.t}">${SK[s.k]()}</svg><img class="pv" src="${s.img}" alt="" loading="lazy"></span><span class="cap"><strong>${s.t}</strong><span>${s.d}</span></span><span class="go">Foto ansehen ↗</span></button></section>`).join('');
+document.querySelectorAll('.d').forEach(e=>e.setAttribute('pathLength','1'));
+
+/* ---------- Reveal der Blätter ---------- */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const plans=[...document.querySelectorAll('.plan')];
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});plans.forEach(p=>io.observe(p))}
+else plans.forEach(p=>p.classList.add('in'));
+
+/* ---------- Trittstein-Weg ---------- */
+const svg=document.getElementById('path');let stones=[],ptr=0;
+function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function blob(rx,ry,R){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=.86+R()*.24;pts.push([Math.cos(a)*rx*k,Math.sin(a)*ry*k])}
+  const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d=`M${m(pts[n-1],pts[0]).map(v=>v.toFixed(1))}`;
+  for(let i=0;i<n;i++){const c=pts[i],e=m(c,pts[(i+1)%n]);d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}return d+'Z'}
+const SZ=[[388,334],[433,398],[423,346],[408,386],[451,375],[421,380],[414,411],[396,374],[412,410],[394,377],[444,370],[456,435],[461,362],[417,355]];
+function stone(x,y,rx,ang,R){const v=Math.floor(R()*SZ.length),f=rx*3.8/300,w=SZ[v][0]*f,h=SZ[v][1]*f,rot=0;
+  const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><g transform="rotate(${rot.toFixed(0)})"><image href="stones/s${v}${n}.webp" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g></g>`;
+  return [g('_u'),g('')]}
+function layout(){
+  svg.style.height='0';const W=document.documentElement.clientWidth,mob=W<700;
+  const H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const sy=window.scrollY,R=rnd(11);
+  const hero=document.querySelector('.hero').getBoundingClientRect();
+  const pts=[{x:W/2,y:hero.bottom+sy-150}];
+  plans.forEach(p=>{const r=p.getBoundingClientRect(),left=p.closest('.st').classList.contains('left');
+    pts.push({x:W*(left?(mob?.83:.70):(mob?.17:.30)),y:r.top+sy+r.height/2})});
+  const ring=document.getElementById('ring'),rr=ring.getBoundingClientRect(),rs=rr.width/2,cx=rr.left+rs,cy=rr.top+sy+rs;
+  pts.push({x:cx,y:cy-rs-(mob?20:40)});
+  const amp=W*(mob?.035:.05),line=[];
+  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dir=i%2?1:-1;
+    for(let y=a.y;y<b.y;y+=4){const u=(y-a.y)/(b.y-a.y),s=u*u*(3-2*u);line.push({x:a.x+(b.x-a.x)*s+Math.sin(u*6.283)*amp*dir,y})}}
+  line.push(pts[pts.length-1]);
+  const gap=mob?74:118,sc=mob?.62:1;let acc=0,outU='',outB='',list=[],side=1,need=gap,prev=null;
+  const add=(x,y,rx,rot)=>{list.push({y});const t=stone(x,y,rx,rot,R);outU+=t[0];outB+=t[1]};
+  for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.hypot(q.x-p.x,q.y-p.y);
+    if(acc>=need&&!(prev&&Math.hypot(q.x-prev.x,q.y-prev.y)<92*sc)){acc=0;need=gap*(.85+R()*.45);const ang=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(ang),ny=Math.cos(ang),off=side*(8+R()*10)*sc;side=-side;
+      const x=q.x+nx*off,y=q.y+ny*off,k=.86+.3*(y/H),rx=(24+R()*7)*sc*k;
+      if(prev){const dx=x-prev.x,dy=y-prev.y,cnt=0;
+        for(let j=0;j<cnt;j++){const f=(cnt==1?.5:j?.68:.34)+(R()-.5)*.1,l=(R()<.5?-1:1)*(34+R()*22)*sc;
+          add(prev.x+dx*f+nx*l,prev.y+dy*f+ny*l,(6+R()*4)*sc*k,0)}}
+      add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);prev={x,y}}}
+  const n=Math.round(2*Math.PI*(rs+(mob?6:12))/(mob?74:100));
+  for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const t=stone(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,(mob?15:21)+R()*5,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:cy+Math.sin(a)*rad})}
+  svg.innerHTML=outU+outB;
+  const els=svg.querySelectorAll('.stn');const N=list.length;stones=list.map((l,i)=>({e:[els[i],els[i+N]],y:l.y}));
+  ptr=0;svg.classList.add('inst');reveal(true);requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('inst')))}
+function reveal(now){const lim=window.scrollY+innerHeight*.82;let k=0;
+  while(ptr<stones.length&&stones[ptr].y<lim){const s=stones[ptr++];const d=now||reduce?'0ms':(k++*45)+'ms';s.e.forEach(e=>{e.style.transitionDelay=d;e.classList.add('in')})}}
+let tk=0;addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(()=>{tk=0;reveal()})}},{passive:true});
+let rz;function relayout(){clearTimeout(rz);rz=setTimeout(layout,120)}
+addEventListener('resize',relayout);addEventListener('load',layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+layout();
+
+lb.querySelector('.x').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+lb.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+const h=location.hash.slice(1);if(h)addEventListener('load',()=>open(h));
+})();
+</script>
+</body>
+</html>
