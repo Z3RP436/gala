@@ -11,7 +11,7 @@
 :root{--ink:#24473a;--paper:#f5f0e2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;position:relative;overflow-x:hidden;background:#4d8a3b url(grassB.jpg);background-size:380px 380px;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;position:relative;overflow-x:hidden;background:#4d8a3b url(grassB.jpg);background-size:220px 220px;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 110px,rgba(0,20,0,.06) 110px 220px)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -200,7 +200,7 @@ function layout(){
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dir=i%2?1:-1;
     for(let y=a.y;y<b.y;y+=4){const u=(y-a.y)/(b.y-a.y),s=u*u*(3-2*u);line.push({x:a.x+(b.x-a.x)*s+Math.sin(u*6.283)*amp*dir,y})}}
   line.push(pts[pts.length-1]);
-  const sc=mob?.62:1,joint=()=>(mob?8:12)+R()*(mob?8:12);let acc=0,outU='',outB='',list=[];
+  const sc=mob?.62:1,joint=()=>(mob?20:34)+R()*(mob?10:16);let acc=0,outU='',outB='',list=[];
   const add=(x,y,dw,o,rot)=>{list.push({y});const t=stone(x,y,dw,o,rot);outU+=t[0];outB+=t[1]};
   const DW=()=>(mob?92:130)*(.9+R()*.25);
   let cur=pick(R),curW=DW(),first=true,need=0;
