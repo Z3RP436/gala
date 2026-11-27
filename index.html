@@ -92,6 +92,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   .fur{animation:none!important;stroke-dashoffset:0}.rake{animation:none!important;opacity:1;transform:translateX(280px)}
   .rip,.wv{animation:none}
 }
+
+.fx .hero{min-height:780px}.fx .st{min-height:620px}.fx .end{min-height:700px}
+@media(max-width:700px){.fx .hero{min-height:620px}.fx .st{min-height:560px}.fx .end{min-height:560px}}
+body.edit #path{z-index:60}
+body.edit .plan,body.edit .hero,body.edit .end{pointer-events:none}
+#path.edit [data-i]{pointer-events:auto;cursor:grab;touch-action:none}
+#path.edit [data-i]:active{cursor:grabbing}
+#path .sel image{filter:drop-shadow(0 0 2px #ffe08a) drop-shadow(0 0 7px #ffd75e)}
+.tb{position:fixed;left:8px;right:8px;bottom:8px;z-index:200;max-width:760px;margin:0 auto;background:rgba(245,240,226,.97);color:#24473a;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:500 13px Inter,sans-serif;padding:8px 10px}
+.tb .r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.tb button,.tb a.b{appearance:none;border:0;border-radius:8px;background:#24473a;color:#fff;font:600 13px Inter;padding:8px 11px;cursor:pointer;text-decoration:none;display:inline-block}
+.tb button.g{background:#d9d2bd;color:#24473a}.tb button.d{background:#a33a2c}
+.tb label{display:flex;align-items:center;gap:6px}
+.tb input[type=range]{width:110px}
+.tb textarea{width:100%;height:110px;font:11px/1.3 monospace;border:1px solid #bbb;border-radius:6px}
+.tb .h{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.tb.min .body{display:none}
 </style>
 </head>
 <body>
@@ -113,6 +130,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Beispielfoto"><div class="box"><button class="x" aria-label="Schließen">×</button><figure><img alt=""><figcaption><b></b><span>Beispielbild · Foto: Pexels</span></figcaption></figure></div></div>
 
+<script src="layout.js"></script>
 <script>
 (function(){
 const INK='#24473a';
@@ -180,11 +198,22 @@ function blob(rx,ry,R){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283,k
   const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d=`M${m(pts[n-1],pts[0]).map(v=>v.toFixed(1))}`;
   for(let i=0;i<n;i++){const c=pts[i],e=m(c,pts[(i+1)%n]);d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}return d+'Z'}
 const SZ=[[388,334],[433,398],[423,346],[408,386],[451,375],[421,380],[414,411],[396,374],[412,410],[394,377],[444,370],[456,435],[461,362],[417,355]];
-function stone(x,y,rx,ang,R){const v=Math.floor(R()*SZ.length),f=rx*3.8/300,w=SZ[v][0]*f,h=SZ[v][1]*f,rot=0;
+const EDIT=/[?&]edit\b/.test(location.search),PREV=/[?&]preview\b/.test(location.search),KEY='gala-stones-v1';
+let autoData=[],curW=1000,sel=-1,MODE='desk';
+function loadLS(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+const LAY=((EDIT||PREV)&&loadLS())||window.STONE_LAYOUT||{};LAY.desk=LAY.desk||[];LAY.mob=LAY.mob||[];
+const saveLS=()=>{try{localStorage.setItem(KEY,JSON.stringify(LAY))}catch(e){}};
+if(EDIT||PREV||LAY.desk.length||LAY.mob.length)document.documentElement.classList.add('fx');
+if(EDIT)document.body.classList.add('edit');
+function cstone(it,i,W){const z=SZ[it.v]||SZ[0],f=it.s/300,w=z[0]*f,h=z[1]*f,x=it.x*W;
+  const g=(n,a)=>`<g ${a?`data-i="${i}"`:`data-u="${i}"`} transform="translate(${x.toFixed(1)} ${it.y.toFixed(1)}) rotate(${it.r})"><g class="stn${EDIT?' in':''}"><image href="stones/s${it.v}${n}.webp" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g>`;
+  return [g('_u',0),g('',1)]}
+function selMark(){svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));const g=svg.querySelector(`[data-i="${sel}"]`);if(g)g.classList.add('sel')}
+function stone(x,y,rx,ang,R){const v=Math.floor(R()*SZ.length),f=rx*3.8/300,w=SZ[v][0]*f,h=SZ[v][1]*f,rot=0;autoData.push({v,x:+(x/curW).toFixed(4),y:Math.round(y),r:0,s:Math.round(rx*3.8)});
   const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><g transform="rotate(${rot.toFixed(0)})"><image href="stones/s${v}${n}.webp" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g></g>`;
   return [g('_u'),g('')]}
 function layout(){
-  svg.style.height='0';const W=document.documentElement.clientWidth,mob=W<700;
+  svg.style.height='0';const W=document.documentElement.clientWidth,mob=W<700;curW=W;autoData=[];MODE=mob?'mob':'desk';
   const H=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
   svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
   const sy=window.scrollY,R=rnd(11);
@@ -209,7 +238,8 @@ function layout(){
       add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);prev={x,y}}}
   const n=Math.round(2*Math.PI*(rs+(mob?6:12))/(mob?74:100));
   for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const t=stone(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,(mob?15:21)+R()*5,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:cy+Math.sin(a)*rad})}
-  svg.innerHTML=outU+outB;
+  {const L=LAY[MODE];if(L.length||EDIT){outU='';outB='';list=[];L.forEach((it,i)=>{const t=cstone(it,i,W);outU+=t[0];outB+=t[1];list.push({y:it.y})})}}
+  svg.innerHTML=outU+outB;if(EDIT)selMark();
   const els=svg.querySelectorAll('.stn');const N=list.length;stones=list.map((l,i)=>({e:[els[i],els[i+N]],y:l.y}));
   ptr=0;svg.classList.add('inst');reveal(true);requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('inst')))}
 function reveal(now){const lim=window.scrollY+innerHeight*.82;let k=0;
@@ -217,8 +247,55 @@ function reveal(now){const lim=window.scrollY+innerHeight*.82;let k=0;
 let tk=0;addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(()=>{tk=0;reveal()})}},{passive:true});
 let rz;function relayout(){clearTimeout(rz);rz=setTimeout(layout,120)}
 addEventListener('resize',relayout);addEventListener('load',layout);
+
+function initEdit(){
+  svg.classList.add('edit');
+  const tb=document.createElement('div');tb.className='tb';
+  tb.innerHTML=`<div class="h"><span id="tbi"></span><button class="g" id="tmin">▾</button></div><div class="body">
+  <div class="r"><button id="tadd">＋ Stein</button><button class="g" id="tdup">Kopie</button><button class="d" id="tdel">Löschen</button><button class="g" id="tvp">‹ Form</button><button class="g" id="tvn">Form ›</button></div>
+  <div class="r"><label>Drehung <input type="range" id="trot" min="-180" max="180" step="1"><b id="trv">0</b>°</label><button class="g" id="trl">↺ 5°</button><button class="g" id="trr">↻ 5°</button></div>
+  <div class="r"><label>Größe <input type="range" id="tsz" min="50" max="240" step="2"><b id="tsv">100</b></label></div>
+  <div class="r"><button class="g" id="tauto">Auto-Weg laden</button><button class="g" id="tclr">Alle weg</button><a class="b" href="?preview" target="_blank">Vorschau</a><button id="texp">Export / Import</button></div>
+  <div id="tio" style="display:none"><textarea id="tta" spellcheck="false"></textarea><div class="r"><button id="tcopy">Kopieren</button><button class="g" id="tload">Importieren</button></div></div>
+  <div style="opacity:.7;font-size:12px">Stein ziehen = verschieben · Tasten: Entf, Pfeile, Q/E drehen. Desktop und Handy haben getrennte Wege (Fensterbreite unter 700 px = Handy).</div></div>`;
+  document.body.appendChild(tb);
+  const $=i=>tb.querySelector('#'+i),cur=()=>LAY[MODE],W=()=>document.documentElement.clientWidth;
+  const info=()=>{$('tbi').textContent=(MODE=='mob'?'Handy':'Desktop')+' · '+cur().length+' Steine'+(sel>=0&&cur()[sel]?' · Nr. '+(sel+1):'');
+    const it=cur()[sel];if(it){$('trot').value=it.r;$('trv').textContent=Math.round(it.r);$('tsz').value=it.s;$('tsv').textContent=it.s}};
+  const redraw=()=>{saveLS();layout();info()};
+  const setT=i=>{const it=cur()[i];if(!it)return;const t=`translate(${(it.x*W()).toFixed(1)} ${it.y.toFixed(1)}) rotate(${it.r})`;svg.querySelectorAll(`[data-i="${i}"],[data-u="${i}"]`).forEach(g=>g.setAttribute('transform',t))};
+  let drag=null;
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-i]');if(!g)return;sel=+g.dataset.i;const it=cur()[sel];
+    drag={dx:e.pageX-it.x*W(),dy:e.pageY-it.y};g.setPointerCapture(e.pointerId);selMark();info();e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;const it=cur()[sel];it.x=+((e.pageX-drag.dx)/W()).toFixed(4);it.y=Math.round(e.pageY-drag.dy);setT(sel)});
+  const end=()=>{if(drag){drag=null;saveLS()}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+  $('tmin').onclick=()=>{tb.classList.toggle('min');$('tmin').textContent=tb.classList.contains('min')?'▴':'▾'};
+  $('tadd').onclick=()=>{cur().push({v:Math.floor(Math.random()*SZ.length),x:+(.5).toFixed(4),y:Math.round(scrollY+innerHeight*.4),r:0,s:100});sel=cur().length-1;redraw()};
+  $('tdup').onclick=()=>{const it=cur()[sel];if(!it)return;cur().push({...it,x:+(it.x+.03).toFixed(4),y:it.y+30});sel=cur().length-1;redraw()};
+  const del=()=>{if(cur()[sel]){cur().splice(sel,1);sel=-1;redraw()}};$('tdel').onclick=del;
+  const vv=d=>{const it=cur()[sel];if(it){it.v=(it.v+d+SZ.length)%SZ.length;redraw()}};$('tvp').onclick=()=>vv(-1);$('tvn').onclick=()=>vv(1);
+  const rot=d=>{const it=cur()[sel];if(!it)return;it.r=Math.round(((it.r+d+180)%360+360)%360-180);setT(sel);info();saveLS()};
+  $('trl').onclick=()=>rot(-5);$('trr').onclick=()=>rot(5);
+  $('trot').oninput=e=>{const it=cur()[sel];if(!it)return;it.r=+e.target.value;$('trv').textContent=it.r;setT(sel)};$('trot').onchange=saveLS;
+  $('tsz').onchange=e=>{const it=cur()[sel];if(!it)return;it.s=+e.target.value;redraw()};
+  $('tsz').oninput=e=>{$('tsv').textContent=e.target.value};
+  $('tauto').onclick=()=>{if(cur().length&&!confirm('Aktuelle Steine ersetzen?'))return;LAY[MODE]=autoData.map(d=>({...d}));sel=-1;redraw()};
+  $('tclr').onclick=()=>{if(confirm('Alle Steine löschen?')){LAY[MODE]=[];sel=-1;redraw()}};
+  $('texp').onclick=()=>{const b=$('tio');b.style.display=b.style.display=='none'?'block':'none';$('tta').value='window.STONE_LAYOUT='+JSON.stringify({desk:LAY.desk,mob:LAY.mob})+';'};
+  $('tcopy').onclick=()=>{const t=$('tta');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}try{document.execCommand('copy')}catch(e){}$('tcopy').textContent='Kopiert ✓'};
+  $('tload').onclick=()=>{try{const j=JSON.parse($('tta').value.replace(/^[^{]*/,'').replace(/;\s*$/,''));LAY.desk=j.desk||[];LAY.mob=j.mob||[];sel=-1;redraw()}catch(e){alert('Konnte nicht gelesen werden')}};
+  addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||!cur()[sel])return;const it=cur()[sel],st=e.shiftKey?10:1;let h=true;
+    if(e.key=='Delete'||e.key=='Backspace')del();else if(e.key=='ArrowLeft'){it.x=+(it.x-st/W()).toFixed(4);setT(sel)}else if(e.key=='ArrowRight'){it.x=+(it.x+st/W()).toFixed(4);setT(sel)}
+    else if(e.key=='ArrowUp'){it.y-=st;setT(sel)}else if(e.key=='ArrowDown'){it.y+=st;setT(sel)}else if(e.key=='q'||e.key=='Q')rot(-5);else if(e.key=='e'||e.key=='E')rot(5);else h=false;
+    if(h){e.preventDefault();saveLS()}});
+  svg.addEventListener('click',e=>{if(!e.target.closest('[data-i]')){sel=-1;selMark();info()}});
+  addEventListener('resize',()=>setTimeout(info,300));
+  window.__editInfo=info;setTimeout(info,200);
+}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 layout();
+if(EDIT)initEdit();
 
 const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('b');
 function open(k){const s=ST.find(x=>x.k===k);if(!s)return;im.src=s.img;im.alt='Beispiel: '+s.t;cp.textContent=s.t;
