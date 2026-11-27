@@ -66,10 +66,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .wv{animation:wv 4s ease-in-out infinite alternate}
 @keyframes wv{to{transform:translateX(8px)}}
 .end{position:relative;z-index:2;min-height:clamp(520px,92vh,820px);display:grid;place-items:center;padding:60px 20px 120px}
-.ring{width:var(--rs,340px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:30px;
-  background:radial-gradient(circle,rgba(20,60,20,.35),rgba(20,60,20,0) 72%)}
-.ring h2{margin:0 0 16px;font:600 clamp(26px,5vw,38px)/1.05 Fraunces,serif;text-shadow:0 2px 16px rgba(0,40,0,.5)}
-.pill{display:inline-block;font:600 15px Inter;color:var(--ink);background:var(--paper);padding:12px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(0,30,0,.35)}
+.ring{width:min(400px,86vw);padding:34px 26px 30px;text-align:center;color:var(--ink);border-radius:3px;
+  background:linear-gradient(rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,var(--paper);
+  box-shadow:0 18px 40px rgba(0,25,0,.45),0 2px 4px rgba(0,0,0,.2);transform:rotate(-.8deg)}
+.ring h2{margin:0 0 18px;font:600 clamp(26px,5vw,36px)/1.05 Fraunces,serif}
+.pill{display:inline-block;font:600 15px Inter;color:#fff;background:var(--ink);padding:12px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(0,30,0,.35)}
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,28,12,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff}
 .lb.open{display:flex}
 .lb .box{position:relative;max-width:min(94vw,1100px)}
@@ -80,7 +81,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .lb figcaption span{opacity:.7;align-self:flex-end}
 .x{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font:500 24px/1 Inter;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 @media(max-width:700px){
-  .ring{--rs:250px;padding:20px}
   .st{min-height:0;padding:44px 4vw}
   .plan{width:70%;padding:12px 12px 14px}
   .cap strong{font-size:25px}.cap span{font-size:13px}
@@ -179,9 +179,10 @@ function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function blob(rx,ry,R){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283,k=.86+R()*.24;pts.push([Math.cos(a)*rx*k,Math.sin(a)*ry*k])}
   const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d=`M${m(pts[n-1],pts[0]).map(v=>v.toFixed(1))}`;
   for(let i=0;i<n;i++){const c=pts[i],e=m(c,pts[(i+1)%n]);d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}return d+'Z'}
-const SZ=[[388,334],[433,398],[423,346],[408,386],[451,375],[421,380],[414,411],[396,374],[412,410],[394,377],[444,370],[456,435],[461,362],[417,355]];
-function stone(x,y,rx,ang,R){const v=Math.floor(R()*SZ.length),f=rx*3.8/300,w=SZ[v][0]*f,h=SZ[v][1]*f,rot=0;
-  const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><g transform="rotate(${rot.toFixed(0)})"><image href="stones/s${v}${n}.webp" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g></g>`;
+const SZ=[[438,264,306,115,17],[434,276,302,127,17],[496,314,364,162,20],[479,285,347,134,19],[468,291,336,141,18],[465,265,333,115,18],[503,285,371,133,20],[494,314,362,162,20],[434,257,302,108,17],[471,294,339,144,18],[504,303,372,151,20],[469,271,337,121,18],[484,294,352,143,19],[448,282,316,133,17],[454,294,322,144,18],[507,303,375,151,20]];
+function pick(R){const v=Math.floor(R()*SZ.length);return {v,W:SZ[v][2],T:SZ[v][3]+SZ[v][4]}}
+function stone(x,y,dw,o){const z=SZ[o.v],f=dw/z[2],w=z[0]*f,h=z[1]*f,ox=-w/2,oy=-(z[1]-z[4])/2*f;
+  const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><image href="stones/s${o.v}${n}.webp" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g>`;
   return [g('_u'),g('')]}
 function layout(){
   svg.style.height='0';const W=document.documentElement.clientWidth,mob=W<700;
@@ -192,23 +193,28 @@ function layout(){
   const pts=[{x:W/2,y:hero.bottom+sy-150}];
   plans.forEach(p=>{const r=p.getBoundingClientRect(),left=p.closest('.st').classList.contains('left');
     pts.push({x:W*(left?(mob?.83:.70):(mob?.17:.30)),y:r.top+sy+r.height/2})});
-  const ring=document.getElementById('ring'),rr=ring.getBoundingClientRect(),rs=rr.width/2,cx=rr.left+rs,cy=rr.top+sy+rs;
-  pts.push({x:cx,y:cy-rs-(mob?20:40)});
+  const ring=document.getElementById('ring'),rr=ring.getBoundingClientRect(),cx=rr.left+rr.width/2,cTop=rr.top+sy,cBot=rr.bottom+sy,cL=rr.left,cR=rr.right;
+  const ex=mob?10:80,ey=mob?60:70,pT=cTop-ey,pB=cBot+ey,pL=Math.max(cL-ex,8),pR=Math.min(cR+ex,W-8);
+  pts.push({x:cx,y:pT-(mob?55:70)});
   const amp=W*(mob?.035:.05),line=[];
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dir=i%2?1:-1;
     for(let y=a.y;y<b.y;y+=4){const u=(y-a.y)/(b.y-a.y),s=u*u*(3-2*u);line.push({x:a.x+(b.x-a.x)*s+Math.sin(u*6.283)*amp*dir,y})}}
   line.push(pts[pts.length-1]);
-  const gap=mob?74:118,sc=mob?.62:1;let acc=0,outU='',outB='',list=[],side=1,need=gap,prev=null;
-  const add=(x,y,rx,rot)=>{list.push({y});const t=stone(x,y,rx,rot,R);outU+=t[0];outB+=t[1]};
-  for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.hypot(q.x-p.x,q.y-p.y);
-    if(acc>=need&&!(prev&&Math.hypot(q.x-prev.x,q.y-prev.y)<92*sc)){acc=0;need=gap*(.85+R()*.45);const ang=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(ang),ny=Math.cos(ang),off=side*(8+R()*10)*sc;side=-side;
-      const x=q.x+nx*off,y=q.y+ny*off,k=.86+.3*(y/H),rx=(24+R()*7)*sc*k;
-      if(prev){const dx=x-prev.x,dy=y-prev.y,cnt=0;
-        for(let j=0;j<cnt;j++){const f=(cnt==1?.5:j?.68:.34)+(R()-.5)*.1,l=(R()<.5?-1:1)*(34+R()*22)*sc;
-          add(prev.x+dx*f+nx*l,prev.y+dy*f+ny*l,(6+R()*4)*sc*k,0)}}
-      add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);prev={x,y}}}
-  const n=Math.round(2*Math.PI*(rs+(mob?6:12))/(mob?74:100));
-  for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const t=stone(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,(mob?15:21)+R()*5,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:cy+Math.sin(a)*rad})}
+  const sc=mob?.62:1,joint=()=>(mob?8:12)+R()*(mob?8:12);let acc=0,outU='',outB='',list=[];
+  const add=(x,y,dw,o)=>{list.push({y});const t=stone(x,y,dw,o);outU+=t[0];outB+=t[1]};
+  const DW=()=>(mob?92:130)*(.9+R()*.25);
+  let cur=pick(R),curW=DW(),first=true,need=0;
+  for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.abs(q.y-p.y);
+    if(first||acc>=need){first=false;acc=0;
+      const x=q.x+(R()-.5)*16*sc,y=q.y;add(x,y,curW,cur);
+      const nx=pick(R),nW=DW();need=(cur.T*curW/cur.W+nx.T*nW/nx.W)/2+joint()*1;cur=nx;curW=nW}}
+  /* Platz am Ende: Reihen aus Platten hinter der Karte */
+  let ry=pT+20,row=0;
+  while(ry<pB){const o0=pick(R);let x=pL+(row%2?-40:0)*sc-R()*30*sc,rh=0;
+    while(x<pR+20){const o=pick(R),dw=DW(),th=o.T*dw/o.W;rh=Math.max(rh,th);
+      const hid=x+dw*.5>cL+14&&x-dw*.5<cR-14&&ry>cTop+10&&ry<cBot-10;
+      if(!hid&&x-dw/2>-30&&x+dw/2<W+30)add(x+dw/2,ry,dw,o);x+=dw+joint()}
+    ry+=rh*.62+joint();row++}
   svg.innerHTML=outU+outB;
   const els=svg.querySelectorAll('.stn');const N=list.length;stones=list.map((l,i)=>({e:[els[i],els[i+N]],y:l.y}));
   ptr=0;svg.classList.add('inst');reveal(true);requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('inst')))}
