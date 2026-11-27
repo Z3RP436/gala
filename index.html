@@ -199,7 +199,7 @@ function blob(rx,ry,R){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283,k
   for(let i=0;i<n;i++){const c=pts[i],e=m(c,pts[(i+1)%n]);d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}return d+'Z'}
 const SZ=[[388,334],[433,398],[423,346],[408,386],[451,375],[421,380],[414,411],[396,374],[412,410],[394,377],[444,370],[456,435],[461,362],[417,355]];
 const EDIT=/[?&]edit\b/.test(location.search),PREV=/[?&]preview\b/.test(location.search),KEY='gala-stones-v1';
-let autoData=[],curW=1000,sel=-1,MODE='desk';
+let autoData=[],curW=1000,sel=-1,MODE='desk';const seeded={};
 function loadLS(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
 const LAY=((EDIT||PREV)&&loadLS())||window.STONE_LAYOUT||{};LAY.desk=LAY.desk||[];LAY.mob=LAY.mob||[];
 const saveLS=()=>{try{localStorage.setItem(KEY,JSON.stringify(LAY))}catch(e){}};
@@ -238,7 +238,8 @@ function layout(){
       add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);prev={x,y}}}
   const n=Math.round(2*Math.PI*(rs+(mob?6:12))/(mob?74:100));
   for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const t=stone(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,(mob?15:21)+R()*5,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:cy+Math.sin(a)*rad})}
-  {const L=LAY[MODE];if(L.length||EDIT){outU='';outB='';list=[];L.forEach((it,i)=>{const t=cstone(it,i,W);outU+=t[0];outB+=t[1];list.push({y:it.y})})}}
+  {if(EDIT&&!seeded[MODE]){seeded[MODE]=true;if(!LAY[MODE].length){LAY[MODE]=autoData.map(d=>({...d}));saveLS()}}
+  const L=LAY[MODE];if(L.length||EDIT){outU='';outB='';list=[];L.forEach((it,i)=>{const t=cstone(it,i,W);outU+=t[0];outB+=t[1];list.push({y:it.y})})}}
   svg.innerHTML=outU+outB;if(EDIT)selMark();
   const els=svg.querySelectorAll('.stn');const N=list.length;stones=list.map((l,i)=>({e:[els[i],els[i+N]],y:l.y}));
   ptr=0;svg.classList.add('inst');reveal(true);requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('inst')))}
