@@ -181,8 +181,8 @@ function blob(rx,ry,R){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*6.283,k
   for(let i=0;i<n;i++){const c=pts[i],e=m(c,pts[(i+1)%n]);d+=`Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}return d+'Z'}
 const SZ=[[438,264,306,115,17],[434,276,302,127,17],[496,314,364,162,20],[479,285,347,134,19],[468,291,336,141,18],[465,265,333,115,18],[503,285,371,133,20],[494,314,362,162,20],[434,257,302,108,17],[471,294,339,144,18],[504,303,372,151,20],[469,271,337,121,18],[484,294,352,143,19],[448,282,316,133,17],[454,294,322,144,18],[507,303,375,151,20]];
 function pick(R){const v=Math.floor(R()*SZ.length);return {v,W:SZ[v][2],T:SZ[v][3]+SZ[v][4]}}
-function stone(x,y,dw,o){const z=SZ[o.v],f=dw/z[2],w=z[0]*f,h=z[1]*f,ox=-w/2,oy=-(z[1]-z[4])/2*f;
-  const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><image href="stones/s${o.v}${n}.webp" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g>`;
+function stone(x,y,dw,o,rot){rot=rot||0;const z=SZ[o.v],f=dw/z[2],w=z[0]*f,h=z[1]*f,ox=-w/2,oy=-(z[1]-z[4])/2*f;
+  const g=n=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="stn"><g transform="rotate(${rot.toFixed(1)})"><image href="stones/s${o.v}${n}.webp" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/></g></g></g>`;
   return [g('_u'),g('')]}
 function layout(){
   svg.style.height='0';const W=document.documentElement.clientWidth,mob=W<700;
@@ -201,12 +201,14 @@ function layout(){
     for(let y=a.y;y<b.y;y+=4){const u=(y-a.y)/(b.y-a.y),s=u*u*(3-2*u);line.push({x:a.x+(b.x-a.x)*s+Math.sin(u*6.283)*amp*dir,y})}}
   line.push(pts[pts.length-1]);
   const sc=mob?.62:1,joint=()=>(mob?8:12)+R()*(mob?8:12);let acc=0,outU='',outB='',list=[];
-  const add=(x,y,dw,o)=>{list.push({y});const t=stone(x,y,dw,o);outU+=t[0];outB+=t[1]};
+  const add=(x,y,dw,o,rot)=>{list.push({y});const t=stone(x,y,dw,o,rot);outU+=t[0];outB+=t[1]};
   const DW=()=>(mob?92:130)*(.9+R()*.25);
   let cur=pick(R),curW=DW(),first=true,need=0;
-  for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.abs(q.y-p.y);
+  for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.hypot(q.x-p.x,q.y-p.y);
     if(first||acc>=need){first=false;acc=0;
-      const x=q.x+(R()-.5)*16*sc,y=q.y;add(x,y,curW,cur);
+      const a0=line[Math.max(i-12,0)],a1=line[Math.min(i+12,line.length-1)];
+      let rot=Math.atan2(a1.y-a0.y,a1.x-a0.x)*180/Math.PI-90;rot=Math.max(-42,Math.min(42,rot))+(R()-.5)*6;
+      const x=q.x+(R()-.5)*10*sc,y=q.y;add(x,y,curW,cur,rot);
       const nx=pick(R),nW=DW();need=(cur.T*curW/cur.W+nx.T*nW/nx.W)/2+joint()*1;cur=nx;curW=nW}}
   /* Platz am Ende: Reihen aus Platten hinter der Karte */
   let ry=pT+20,row=0;
