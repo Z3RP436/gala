@@ -11,9 +11,9 @@
 :root{--ink:#24473a;--paper:#f5f0e2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;position:relative;overflow-x:hidden;background:#4d8a3b url(grassB.jpg);background-size:220px 220px;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+body{margin:0;position:relative;overflow-x:hidden;background:#4d8a3b url(grassB.jpg);background-size:380px 380px;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:none}
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 110px,rgba(0,20,0,.06) 110px 220px)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,30,0,.38))}
 #path{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
@@ -198,18 +198,17 @@ function layout(){
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],dir=i%2?1:-1;
     for(let y=a.y;y<b.y;y+=4){const u=(y-a.y)/(b.y-a.y),s=u*u*(3-2*u);line.push({x:a.x+(b.x-a.x)*s+Math.sin(u*6.283)*amp*dir,y})}}
   line.push(pts[pts.length-1]);
-  const gap=mob?74:118,sc=mob?.62:1;let acc=0,outU='',outB='',list=[],side=1,need=gap,prev=null,placed=[];
-  const free=(x,y,r)=>placed.every(o=>Math.hypot(o.x-x,o.y-y)>=o.r+r+12*sc);
+  const gap=mob?74:118,sc=mob?.62:1;let acc=0,outU='',outB='',list=[],side=1,need=gap,prev=null;
   const add=(x,y,rx,rot)=>{list.push({y});const t=stone(x,y,rx,rot,R);outU+=t[0];outB+=t[1]};
   for(let i=1;i<line.length;i++){const p=line[i-1],q=line[i];acc+=Math.hypot(q.x-p.x,q.y-p.y);
-    if(acc>=need){need=gap*(.85+R()*.45);const ang=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(ang),ny=Math.cos(ang),off=side*(8+R()*10)*sc;side=-side;
+    if(acc>=need&&!(prev&&Math.hypot(q.x-prev.x,q.y-prev.y)<92*sc)){acc=0;need=gap*(.85+R()*.45);const ang=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(ang),ny=Math.cos(ang),off=side*(8+R()*10)*sc;side=-side;
       const x=q.x+nx*off,y=q.y+ny*off,k=.86+.3*(y/H),rx=(24+R()*7)*sc*k;
       if(prev){const dx=x-prev.x,dy=y-prev.y,cnt=0;
         for(let j=0;j<cnt;j++){const f=(cnt==1?.5:j?.68:.34)+(R()-.5)*.1,l=(R()<.5?-1:1)*(34+R()*22)*sc;
           add(prev.x+dx*f+nx*l,prev.y+dy*f+ny*l,(6+R()*4)*sc*k,0)}}
-      if(free(x,y,rx*1.8)){acc=0;add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);placed.push({x,y,r:rx*1.8});prev={x,y}}else{acc=need*.7}}}
+      add(x,y,rx,Math.sin(ang)*20+(R()-.5)*50);prev={x,y}}}
   const n=Math.round(2*Math.PI*(rs+(mob?6:12))/(mob?74:100));
-  for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const rxr=(mob?15:21)+R()*5,X=cx+Math.cos(a)*rad,Y=cy+Math.sin(a)*rad;if(!free(X,Y,rxr*1.8))continue;placed.push({x:X,y:Y,r:rxr*1.8});const t=stone(X,Y,rxr,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:Y})}
+  for(let i=1;i<n;i++){const a=i/n*6.283-1.57,rad=rs+(mob?6:12);const t=stone(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,(mob?15:21)+R()*5,a*57+90+(R()-.5)*30,R);outU+=t[0];outB+=t[1];list.push({y:cy+Math.sin(a)*rad})}
   svg.innerHTML=outU+outB;
   const els=svg.querySelectorAll('.stn');const N=list.length;stones=list.map((l,i)=>({e:[els[i],els[i+N]],y:l.y}));
   ptr=0;svg.classList.add('inst');reveal(true);requestAnimationFrame(()=>requestAnimationFrame(()=>svg.classList.remove('inst')))}
