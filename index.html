@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gartenbau – Schritt für Schritt</title>
+<title>GaLaPro GmbH – Garten- und Landschaftsbau in Wiesmoor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,6 +22,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .stn.in{opacity:1;transform:none}
 #path.inst .stn{transition:none}
 .hero{position:relative;z-index:2;min-height:clamp(520px,92svh,900px);display:grid;place-items:center;text-align:center;padding:0 24px 120px}
+.logo{display:block;width:clamp(210px,30vw,300px);margin:0 auto 26px;padding:8px 12px;background:#fff;border-radius:4px;transform:rotate(-1.6deg);box-shadow:0 14px 34px rgba(0,25,0,.45)}
+.logo img{display:block;width:100%;height:auto}
 .hero small{display:block;font:500 13px/1 Inter;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:22px}
 .hero h1{margin:0;font:600 clamp(44px,9vw,112px)/.95 Fraunces,serif;letter-spacing:-.02em;text-shadow:0 4px 34px rgba(0,40,0,.55)}
 .hero p{margin:22px auto 0;max-width:30ch;font-size:clamp(16px,2.2vw,20px);line-height:1.45;opacity:.92;text-shadow:0 2px 14px rgba(0,40,0,.5)}
@@ -61,6 +63,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .in .rake{animation:rk 6.5s linear infinite 1.4s}
 @keyframes fur{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes rk{0%{transform:translateX(0);opacity:1}55%{transform:translateX(280px);opacity:1}70%{transform:translateX(280px);opacity:0}100%{transform:translateX(280px);opacity:0}}
+.rulr{opacity:0;transition:opacity .6s 1.6s}.in .rulr{opacity:1}
 .rip{transform-box:fill-box;transform-origin:center;animation:rip 3.4s ease-out infinite;opacity:0}
 @keyframes rip{0%{transform:scale(.3);opacity:.8}100%{transform:scale(1.5);opacity:0}}
 .wv{animation:wv 4s ease-in-out infinite alternate}
@@ -69,18 +72,34 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .ring{width:var(--rs,340px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:30px;
   background:radial-gradient(circle,rgba(20,60,20,.35),rgba(20,60,20,0) 72%)}
 .ring h2{margin:0 0 16px;font:600 clamp(26px,5vw,38px)/1.05 Fraunces,serif;text-shadow:0 2px 16px rgba(0,40,0,.5)}
+.ring .who{margin:0 0 10px;font:700 24px/1 Caveat,cursive}
+.ring .ct{display:grid;gap:8px;justify-items:center}
+.ring .ct .pill{text-decoration:none}
+.ring .loc{margin:12px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.endtag{position:absolute;left:16px;right:16px;bottom:34px;margin:0;text-align:center;font:600 18px/1.35 Fraunces,serif;text-shadow:0 2px 14px rgba(0,40,0,.6)}
+.endtag small{display:block;margin-top:6px;font:500 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
 .pill{display:inline-block;font:600 15px Inter;color:var(--ink);background:var(--paper);padding:12px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(0,30,0,.35)}
 .lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,28,12,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff}
 .lb.open{display:flex}
-.lb .box{position:relative;max-width:min(94vw,1100px)}
+.lb .box{position:relative;width:min(94vw,1000px);max-height:calc(100svh - 32px);overflow-y:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.lb [hidden]{display:none!important}
+.lb .x{position:fixed;top:12px;right:12px;z-index:3}
+.lb .paper{width:min(100%,520px);margin:0 auto;padding:14px;border-radius:3px;background:linear-gradient(rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(36,71,58,.07) 1px,transparent 1px) 0 0/20px 20px,var(--paper);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .paper svg{display:block;width:100%;height:auto}
+.lb .lt{margin:12px 4px 0;max-width:68ch;font-size:15px;line-height:1.55;opacity:.95}
+.lb .ll{display:inline-block;margin:12px 4px 0;font:600 14px Inter;color:var(--ink);background:var(--paper);padding:10px 16px;border-radius:99px;text-decoration:none}
 .lb figure{margin:0}
-.lb img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .lb figcaption{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 4px 0;font-size:14px}
 .lb figcaption b{font:700 26px/1 Caveat,cursive}
 .lb figcaption span{opacity:.7;align-self:flex-end}
 .x{position:absolute;top:-14px;right:-6px;width:42px;height:42px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font:500 24px/1 Inter;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 @media(max-width:700px){
-  .ring{--rs:250px;padding:20px}
+  .ring{--rs:250px;padding:14px}
+  .ring h2{font-size:24px;margin-bottom:10px}.ring .who{font-size:21px;margin-bottom:8px}
+  .ring .ct .pill{font-size:14px;padding:9px 16px}.ring .loc{margin-top:9px;font-size:11px}
+  .endtag{font-size:15px;bottom:26px}
+  .logo{margin-bottom:20px}
   .st{min-height:0;padding:44px 4vw}
   .plan{width:70%;padding:12px 12px 14px}
   .cap strong{font-size:25px}.cap span{font-size:13px}
@@ -90,7 +109,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   .stn,.plan{transition:none}
   .d{stroke-dashoffset:0;animation:none!important}.tx{opacity:.85;transition:none}
   .fur{animation:none!important;stroke-dashoffset:0}.rake{animation:none!important;opacity:1;transform:translateX(280px)}
-  .rip,.wv{animation:none}
+  .rip,.wv{animation:none}.rulr{opacity:1;transition:none}
 }
 
 .fx .hero{min-height:780px}.fx .st{min-height:620px}.fx .end{min-height:700px}
@@ -108,7 +127,7 @@ body.edit .st,body.edit .plan,body.edit .hero,body.edit .end{pointer-events:none
 .tb textarea{width:100%;height:110px;font:11px/1.3 monospace;border:1px solid #bbb;border-radius:6px}
 .tb .h{display:flex;justify-content:space-between;align-items:center;font-weight:600}
 .tb.min .body{display:none}
-.ft{position:relative;z-index:2;display:flex;justify-content:center;gap:22px;padding:18px 16px 28px;font:500 13px Inter,sans-serif}
+.ft{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:18px 16px 28px;font:500 13px Inter,sans-serif}
 .ft a{color:#fff;opacity:.9;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 8px rgba(0,30,0,.6)}
 body.edit .ft{pointer-events:none}
 </style>
@@ -123,15 +142,17 @@ body.edit .ft{pointer-events:none}
 <svg id="path" aria-hidden="true"></svg>
 
 <header class="hero"><div>
-  <small>Garten- &amp; Landschaftsbau</small>
+  <span class="logo"><img src="img/logo.jpg" alt="GaLaPro GmbH" width="564" height="156"></span>
+  <small>Garten- &amp; Landschaftsbau · Wiesmoor, Ostfriesland</small>
   <h1>Schritt für<br>Schritt zum<br>Garten.</h1>
-  <p>Wir legen den Weg. Scrollen Sie mit.</p>
+  <p>Wir verwirklichen Ihre Gartenträume – mit Erfahrung, Präzision und Leidenschaft.</p>
 </div></header>
 <main id="stations"></main>
-<section class="end" id="end"><div class="ring" id="ring"><h2>Lust auf<br>Ihren Garten?</h2><div><span class="pill">Kontakt aufnehmen</span></div></div></section>
+<section class="end" id="end"><div class="ring" id="ring"><h2>Lust auf<br>Ihren Garten?</h2><p class="who">André Friedrichsen</p><div class="ct"><a class="pill" href="tel:+4917623531713">0176 23531713</a><a class="pill" href="mailto:info@gala-pro.de">info@gala-pro.de</a></div><p class="loc">GaLaPro GmbH · Wiesmoor</p></div>
+<p class="endtag">Ein Ansprechpartner – von der Planung bis zur Pflege.<small>Verantwortung · Vertrauen · Wertschätzung</small></p></section>
 
-<footer class="ft"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Beispielfoto"><div class="box"><button class="x" aria-label="Schließen">×</button><figure><img alt=""><figcaption><b></b><span>Beispielbild · Foto: Pexels</span></figcaption></figure></div></div>
+<footer class="ft"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="bedingungen-garten-pflege.html">Garten &amp; Pflege</a><a href="bedingungen-bau-wasser.html">Bau &amp; Wasser</a><a href="widerrufsbelehrung.html">Widerruf</a><a href="widerrufsformular.html">Widerrufsformular</a></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Details"><button class="x" aria-label="Schließen">×</button><div class="box"><figure><img alt=""><div class="paper" hidden></div><figcaption><b></b><span>Beispielbild · Foto: Pexels</span></figcaption><p class="lt"></p><a class="ll" href="#"></a></figure></div></div>
 
 <script src="layout.js"></script>
 <script>
@@ -177,15 +198,47 @@ pflege(){const lawn='M60 80H340V230H60Z';let s='';for(let x=80;x<340;x+=22)s+=`M
   return `<g filter="url(#wob)">${P(lawn,'',0)}${P(hedge,'g',.5)}${P(s,'g t',.9)}
   ${P('M84 212H316V190H84V168H316V146H84V124H316V102H98','',1.6)}${P('M92 98l8 4-8 4','',3)}
   ${tree(318,206,20,2.2)}${tree(70,200,13,2.4)}${P('M196 128a14 12 0 1 0 28 0a14 12 0 1 0-28 0','g',2.3)}
-  ${dim(60,340,262,'18,0 m',2.6)}${north(364,40)}</g>${scale('M 1:100')}<text class="tx" x="70" y="52">Rasen · Hecke · Pflege</text>`}};
+  ${dim(60,340,262,'18,0 m',2.6)}${north(364,40)}</g>${scale('M 1:100')}<text class="tx" x="70" y="52">Rasen · Hecke · Pflege</text>`},
+wege(){const wall='M60 70H340V96H60Z';let j='';
+  for(let r=0;r<6;r++){const y=134+r*20;j+=`M96 ${y}H304`;for(let x=96+(r%2?20:0)+20;x<304;x+=40)j+=`M${x} ${y}v20`}
+  let stn='';for(let i=0;i<9;i++){const x=64+i*31.5;stn+=`M${x} 70v26`}
+  return `<g filter="url(#wob)">${P('M60 70H340V240H60Z','',0)}${P(wall,'',.4)}${P(stn,'t',.7)}${hatch('hw',wall,60,70,280,26,8,1)}
+  ${P('M96 134H304V254H96Z','',.8).replace('V254','V254')}${P(j,'t',1.3)}
+  ${P('M96 134V254M304 134V254','',1.2)}${tree(326,196,15,2.2)}${tree(74,196,13,2.3)}
+  ${dim(96,304,276,'6,50 m',2.6)}${north(364,40)}</g>${scale('M 1:50')}<text class="tx" x="70" y="58">Naturstein-Mauer</text><text class="tx" x="106" y="124">Pflaster · Weg · Terrasse</text>`},
+planung(){
+  return `<g filter="url(#wob)">${P('M70 70H330V240H70Z','',0)}${P('M96 92H196V156H96Z','',.4)}${hatch('hh','M96 92H196V156H96Z',96,92,100,64,9,.9)}
+  ${P('M196 124H236V156H196','t',1)}${P('M146 156C150 196 214 188 250 232','',1.2)}${P('M140 156C144 200 206 196 240 240','t',1.3)}
+  ${tree(284,112,26,1.8)}${tree(112,206,18,2)}${P('M232 100a40 40 0 0 1 22-26','t',1.6)}
+  ${P('M250 176a10 10 0 1 0 20 0a10 10 0 1 0-20 0','g',2.2)}${P('M290 186a8 8 0 1 0 16 0a8 8 0 1 0-16 0','g',2.3)}
+  ${dim(70,330,268,'26,0 m',2.6)}${P('M58 70V240M53 70h10M53 240h10','t',2.6)}${north(362,44)}</g>
+  <g class="rulr" transform="rotate(-24 300 250)"><rect x="228" y="238" width="150" height="22" rx="2" fill="#f5f0e2" stroke="${INK}" stroke-width="1.6" opacity=".96"/>${[...Array(15)].map((_,i)=>`<path d="M${236+i*9.5} 238v${i%5?5:9}" stroke="${INK}" stroke-width="1.2"/>`).join('')}</g>
+  ${scale('M 1:100')}<text class="tx" x="100" y="58">Entwurf · Lageplan</text>`},
+technik(){const lawn='M60 70H340V240H60Z';
+  const sp=[[190,128],[270,178],[312,106]].map(([x,y],i)=>`<circle class="d w t" cx="${x}" cy="${y}" r="44" pathLength="1" style="--dl:${1.2+i*.3}s"/>${P(`M${x-6} ${y}h12M${x} ${y-6}v12`,'w',1.8+i*.2)}`).join('');
+  return `<g filter="url(#wob)">${P(lawn,'',0)}${P('M60 70H126V158H60Z','',.4)}${hatch('hz','M60 70H126V158H60Z',60,70,66,88,9,.9)}
+  ${P('M96 192H146V226H96Z','',1)}${P('M104 200h34M104 209h34M104 218h18','t',1.5)}
+  ${P('M121 192V158M146 209H190V134M190 209H270V184M270 209H312V112','t',1.6)}
+  ${sp}${P('M80 92v22M70 98l20 10M90 98l-20 10','w',2.6)}
+  ${dim(60,340,262,'28,0 m',2.6)}${north(364,40)}</g>${scale('M 1:100')}<text class="tx" x="150" y="58">Steuerung · Beregnung</text><text class="tx" x="100" y="240">Winterdienst</text>`}};
 
 const ST=[
- {k:'beete',side:'left',n:'01',t:'Beete anlegen',d:'Planen, Boden vorbereiten, bepflanzen – und jedes Jahr gepflegt.',img:'img/beete.jpg'},
- {k:'teich',side:'right',n:'02',t:'Teich & Wasser',d:'Teiche, Bachläufe und Wasserspiele, die zum Garten passen.',img:'img/teich.jpg'},
- {k:'pool',side:'left',n:'03',t:'Pool & Terrasse',d:'Vom Becken bis zum Sitzplatz – sauber geplant, sauber gebaut.',img:'img/pool.jpg'},
- {k:'pflege',side:'right',n:'04',t:'Pflege & Rasen',d:'Rasen, Hecken und Bäume – damit alles bleibt, wie es sein soll.',img:'img/pflege.jpg'}];
+ {k:'beete',side:'left',n:'01',t:'Pflanzung & Beete',d:'Pflanzung und Gartenpflege – individuell gestaltet, mit Liebe zum Detail.',img:'img/beete.jpg',
+  x:'Pflanzenart, Qualität, Größe und Standort sowie die vereinbarten Pflegeleistungen bestimmen den geschuldeten Erfolg. Wer für Bewässerung, Fertigstellungs- und Entwicklungspflege zuständig ist, wird festgelegt.',lk:'agb.html#p16',lt:'AGB § 16 · Pflanzungen und Rasenanlagen'},
+ {k:'teich',side:'right',n:'02',t:'Teich & Wasser',d:'Wasserflächen und Wassertechnik – sauber geplant und gebaut.',img:'img/teich.jpg',
+  x:'Verantwortlichkeit für Becken, Tragwerk, Grundwasser, Auftrieb, Entwässerung, Leitungen, Elektroarbeiten, Inbetriebnahme und Genehmigungen wird vorab festgelegt. Wartungs- und Betriebsanleitungen werden im vereinbarten Umfang übergeben.',lk:'bedingungen-bau-wasser.html#n6',lt:'Besondere Bedingungen Bau & Wasser · 6. Pools und Wassertechnik'},
+ {k:'pool',side:'left',n:'03',t:'Pool & Terrasse',d:'Poolprojekte und Terrassen – im Rahmen der erforderlichen Befugnisse.',img:'img/pool.jpg',
+  x:'Leistungsgrenzen für Erdarbeiten, Becken, Fundament, Leitungen, Wasseraufbereitung, Elektroanschluss, Entwässerung und Inbetriebnahme werden ausdrücklich festgelegt. Zulassungspflichtige Arbeiten erfolgen nur im Rahmen der erforderlichen Befugnisse.',lk:'agb.html#p15',lt:'AGB § 15 · Poolbau und Wassertechnik'},
+ {k:'pflege',side:'right',n:'04',t:'Pflege & Rasen',d:'Gartenpflege, Rasen und Hecken – regelmäßig und verlässlich.',img:'img/pflege.jpg',
+  x:'Flächen, Pflanzen, Pflegestufe und Einsatzintervalle ergeben sich aus dem Auftrag. Eine Monatspauschale gilt für den vereinbarten Leistungsumfang; Zusatzarbeiten werden nach vereinbartem Preis und Auftrag abgerechnet.',lk:'bedingungen-garten-pflege.html#n3',lt:'Besondere Bedingungen Garten & Pflege · 3. Pauschalen und Ausfälle'},
+ {k:'wege',side:'left',n:'05',t:'Wege & Naturstein',d:'Pflaster-, Wege- & Terrassenbau sowie Naturstein- & Mauerbau.',
+  x:'Nutzungsart, Belastung, Entwässerung, Untergrund, Frostschutz, Schichten, Fugen, Einfassungen und Anschlüsse werden objektbezogen festgelegt. Bei Naturstein bestimmen Muster und vereinbarte Eigenschaften die Beschaffenheit.',lk:'bedingungen-bau-wasser.html#n4',lt:'Besondere Bedingungen Bau & Wasser · 4. Wege und Terrassen'},
+ {k:'planung',side:'right',n:'06',t:'Planung & Beratung',d:'Gartenplanung & Gestaltung, botanische Fachberatung, Baubegleitung, Ausschreibungen und Gutachten.',
+  x:'Umfang, Grundlagen, Ergebnis, Termine und Vergütung werden projektbezogen vereinbart. Bei Planungsaufträgen werden Planungsstufe, Grundlagen, Anzahl der Varianten und Überarbeitungen sowie der Nutzungszweck beschrieben.',lk:'agb.html#p19',lt:'AGB § 19 · Planung, Beratung und Fachbeurteilungen'},
+ {k:'technik',side:'left',n:'07',t:'Technik & Hausmeister',d:'Automatisierung + Technik, Hausmeisterdienste und die Pflege Ihres Altersruhesitzes.',
+  x:'Winterdienst nur nach objektbezogenem Vertrag mit Flächenplan, Räumzeiten, Kontrollen, Streumittel, Bereitschaft und Einsatzpreis.',lk:'bedingungen-garten-pflege.html#n5',lt:'Besondere Bedingungen Garten & Pflege · 5. Winterdienst'}];
 const root=document.getElementById('stations');
-root.innerHTML=ST.map(s=>`<section class="st ${s.side}" id="${s.k}"><button class="plan" data-k="${s.k}" aria-label="${s.t} – Beispielfoto ansehen"><span class="tape"></span><span class="sh"><b>Blatt ${s.n}</b><i>${s.k}</i></span><span class="sk"><svg viewBox="0 0 400 300" role="img" aria-label="Skizze ${s.t}">${SK[s.k]()}</svg><img class="pv" src="${s.img}" alt="" loading="lazy"></span><span class="cap"><strong>${s.t}</strong><span>${s.d}</span></span><span class="go">Foto ansehen ↗</span></button></section>`).join('');
+root.innerHTML=ST.map(s=>`<section class="st ${s.side}" id="${s.k}"><button class="plan" data-k="${s.k}" aria-label="${s.t} – ${s.img?'Beispielfoto ansehen':'Details ansehen'}"><span class="tape"></span><span class="sh"><b>Blatt ${s.n}</b><i>${s.k}</i></span><span class="sk"><svg viewBox="0 0 400 300" role="img" aria-label="Skizze ${s.t}">${SK[s.k]()}</svg>${s.img?`<img class="pv" src="${s.img}" alt="" loading="lazy">`:''}</span><span class="cap"><strong>${s.t}</strong><span>${s.d}</span></span><span class="go">${s.img?'Foto ansehen':'Mehr erfahren'} ↗</span></button></section>`).join('');
 document.querySelectorAll('.d').forEach(e=>e.setAttribute('pathLength','1'));
 
 /* ---------- Reveal der Blätter ---------- */
@@ -301,9 +354,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 layout();
 if(EDIT)initEdit();
 
-const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('b');
-function open(k){const s=ST.find(x=>x.k===k);if(!s)return;im.src=s.img;im.alt='Beispiel: '+s.t;cp.textContent=s.t;
-  lb.classList.add('open');document.documentElement.style.overflow='hidden';try{history.replaceState(null,'','#'+k)}catch(e){}}
+const lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('b'),pp=lb.querySelector('.paper'),cr=lb.querySelector('figcaption span'),lt=lb.querySelector('.lt'),ll=lb.querySelector('.ll');
+function open(k){const s=ST.find(x=>x.k===k);if(!s)return;cp.textContent=s.t;lt.textContent=s.x||'';ll.textContent=s.lt?s.lt+' →':'';ll.hidden=!s.lk;if(s.lk)ll.href=s.lk;
+  if(s.img){im.hidden=false;pp.hidden=true;pp.innerHTML='';im.src=s.img;im.alt='Beispiel: '+s.t;cr.hidden=false}
+  else{im.hidden=true;im.removeAttribute('src');cr.hidden=true;const sv=document.querySelector('#'+k+' .sk svg');pp.innerHTML=sv?'<div class="in">'+sv.outerHTML+'</div>':'';pp.hidden=false}
+  lb.classList.add('open');lb.querySelector('.box').scrollTop=0;document.documentElement.style.overflow='hidden';try{history.replaceState(null,'','#'+k)}catch(e){}}
 function close(){lb.classList.remove('open');document.documentElement.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 plans.forEach(p=>p.addEventListener('click',()=>open(p.dataset.k)));
 lb.querySelector('.x').addEventListener('click',close);
